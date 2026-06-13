@@ -1,0 +1,3 @@
+repository "GhostOfTaira/GhostOfTaira@7972523233615@cloud"
+  path "/"
+    smartbranch "/main/basic-character"

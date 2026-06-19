@@ -1,0 +1,16 @@
+using UnityEngine;
+
+public class CharacterAnimations : MonoBehaviour
+{
+	[SerializeField] private Animator _animator;
+	[SerializeField] private CharacterController _controller;
+
+	public void UpdateAnimation(bool isRunning)
+	{
+		bool moving = !isRunning && (_controller.velocity.x != 0 || _controller.velocity.y !=0 );
+
+		_animator.SetBool("Moving", moving);
+		_animator.SetBool("Running", isRunning);
+		_animator.SetBool("Falling", !_controller.isGrounded);
+	}
+}

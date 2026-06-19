@@ -1,0 +1,48 @@
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour
+{
+	[Header("Core")]
+	[SerializeField] private InputManager _input;
+	[SerializeField] private PlayerConfig _config;
+	
+	[Header("Character mechanics")]
+	[SerializeField] private CharacterMovement _movement;
+	[SerializeField] private CharacterRotation _rotation;
+	[SerializeField] private CharacterQuickStep _quickStep;
+	[SerializeField] private LockTarget _lockTarget;
+
+	[Header("Refernces")]
+	[SerializeField] private Transform _cameraDirection;
+	[SerializeField] private Transform _body;
+
+	void Start()
+	{
+		_input.OnQuickStepPerformed += HandleQuickStep;
+		_input.OnLockTargetPerformed += HandleLockTarget;
+	}
+
+	void OnDestroy()
+	{
+		_input.OnQuickStepPerformed -= HandleQuickStep;
+		_input.OnLockTargetPerformed -= HandleLockTarget;
+	}
+
+	void Update()
+	{
+		_movement.TryMove(_input.Movement, _cameraDirection, _input.RunHeld);
+		_rotation.UpdateLookDirection(_body, _input.Movement, _cameraDirection);
+	}
+
+	void HandleQuickStep()
+	{
+		_quickStep.TryStart(_input.Movement, _cameraDirection);
+	}
+
+	void HandleLockTarget()
+	{
+		//TODO: set target only until max distance, check if player approaches to enemy while lock target or not
+
+		_lockTarget.TryLockTarget();
+	}
+}

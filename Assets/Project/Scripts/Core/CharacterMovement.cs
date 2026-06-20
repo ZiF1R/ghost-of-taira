@@ -6,6 +6,7 @@ public class CharacterMovement : MonoBehaviour
 	[SerializeField] private MovementConfig _config;
 	[SerializeField] private CharacterController _controller;
 	[SerializeField] private CharacterAnimations _animator;
+	[SerializeField] private CharacterStamina _stamina;
 
 	private float _verticalVelocity;
 
@@ -15,6 +16,19 @@ public class CharacterMovement : MonoBehaviour
 			_verticalVelocity = -1f;
 		else
 			_verticalVelocity += Physics.gravity.y * Time.deltaTime;
+
+
+		//! fix - create cooldown for running after stamina is empty
+		if (_state.IsRunning && _state.CanRun)
+		{
+			if (!_stamina.TrySpend(CharacterStamina.ActionType.Run))
+			{
+				_state.EndRunning();
+			}
+		} else if (_state.IsRunning)
+		{
+			_state.EndRunning();
+		}
 	}
 
 	public bool TryMove(Vector2 input, Transform directionSource, float speed)
@@ -88,7 +102,7 @@ public class CharacterMovement : MonoBehaviour
 
 	bool TryUpdateRunning()
 	{
-		if (_state.IsRunning && _controller.isGrounded)
+		if (_state.IsRunning && _controller.isGrounded && _state.CanRun)
 		{
 			_state.StartRunning();
 			return true;

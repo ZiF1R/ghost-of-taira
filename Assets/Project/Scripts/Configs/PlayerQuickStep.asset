@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59fdae18f30e4ff4d874a1e9f4539195, type: 3}
   m_Name: PlayerQuickStep
   m_EditorClassIdentifier: Assembly-CSharp::QuickStepConfig
-  duration: 0.3
+  duration: 0.25
   distance: 1
-  easing: 3
+  easing: 1

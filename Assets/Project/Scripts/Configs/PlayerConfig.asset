@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerConfig
   _movement: {fileID: 11400000, guid: bd9dc543bb717b947b87c5b29bfcb0e7, type: 2}
   _rotation: {fileID: 11400000, guid: 27bda68e3966135459e092948ce0b3d8, type: 2}
+  _quickStep: {fileID: 11400000, guid: 31a9df44bafe112479702b1dc1d7eb94, type: 2}
+  _stamina: {fileID: 11400000, guid: 468e9b3378eb2e549b97acc48fb3dee1, type: 2}

@@ -6,6 +6,7 @@ public class CharacterQuickStep : MonoBehaviour
 	[SerializeField] private QuickStepConfig _config;
 	[SerializeField] private CharacterController _controller;
 	[SerializeField] private CharacterMovement _movement;
+	[SerializeField] private CharacterStamina _stamina;
 
 	private bool _isQuickStepping;
 	private float _elapsedTime;
@@ -23,13 +24,11 @@ public class CharacterQuickStep : MonoBehaviour
 
 	public bool TryStart(Vector2 input, Transform directionSource)
 	{
-		// if (!_stamina.HasEnough(cost))
-        // 	return;
-		// _stamina.Spend(cost);
-		// _animations.PlayBounce();
-
 		if (!_controller.isGrounded || !_state.CanQuickStep)
 			return false;
+
+		if (!_stamina.TrySpend(CharacterStamina.ActionType.QuickStep))
+        	return false;
 
 		_state.StartQuickStep();
 
@@ -38,27 +37,26 @@ public class CharacterQuickStep : MonoBehaviour
 
 		_speed = _config.distance / _config.duration;
 		_direction = PhysicsUtils.CalculateDirectionVector(input, directionSource);
+		// _animations.PlayQuickStep();
 
 		return true;
 	}
 
 	void UpdateQuickStep()
-	{
-		_elapsedTime += Time.deltaTime;
-		
-		if (_elapsedTime >= _config.duration)
-		{
-			_isQuickStepping = false;
-			_state.EndQuickStep();
-			return;
-		}
+    {
+        _elapsedTime += Time.deltaTime;
 
-		_movement.MoveForce(_direction, _speed);
+        float rawT = Mathf.Clamp01(_elapsedTime / _config.duration);
 
-		//TODO: easing
-		// float easedT = TransitionEasing.Ease(
-		// 	_config.easing,
-		// 	_elapsedTime / _config.duration
-		// );
-	}
+        float derivative = TransitionEasing.DerivativeEase(_config.easing, rawT);
+
+        float currentSpeed = _speed * derivative;
+        _movement.MoveForce(_direction, currentSpeed);
+
+        if (rawT >= 1f)
+        {
+            _isQuickStepping = false;
+            _state.EndQuickStep();
+        }
+    }
 }

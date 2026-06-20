@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class PlayerState : MonoBehaviour
 {
-	// public bool CanMove => /*!IsQuickStepping &&*/ !IsHeavyAttacking;
 	public bool CanMove => !IsQuickStepping && !IsHeavyAttacking;
+	public bool CanRun => CanMove && !IsTired;
 	public bool CanQuickStep => !IsRunning && !IsQuickStepping;
 	public bool CanAttack => !IsQuickStepping && !IsHeavyAttacking && !IsAttacking;
 	public bool CanHeavyAttack => !IsRunning && !IsQuickStepping && !IsBlocking && !IsAttacking && !IsMoving && !IsHeavyAttacking;
@@ -16,6 +16,7 @@ public class PlayerState : MonoBehaviour
     public bool IsHeavyAttacking { get; private set; }
     public bool IsBlocking { get; private set; }
     public bool IsTargetLocked { get; private set; }
+    public bool IsTired { get; private set; }
 
 	public void StartMoving() => IsMoving = true;
 	public void EndMoving() => IsMoving = false;
@@ -28,4 +29,7 @@ public class PlayerState : MonoBehaviour
 
 	public void StartQuickStep() => IsQuickStepping = true;
 	public void EndQuickStep() => IsQuickStepping = false;
+
+	public void StartTiredCondition() => IsTired = true;
+	public void EndTiredCondition() => IsTired = false;
 }

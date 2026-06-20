@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0548f0e8c388f8a42b04506937397ddd, type: 3}
+  m_Name: PlayerStamina
+  m_EditorClassIdentifier: Assembly-CSharp::StaminaConfig
+  BasePoints: 100
+  RegenerationPerSecond: 0.15
+  RegenerationDelay: 0.6
+  RunningCost: 0.1
+  QuickStepCost: 20
+  AttackCost: 15
+  HeavyAttackCost: 60
+  EnemyAttackBlockCost: 20
+  EnemyHeavyAttackBlockCost: 40
+  BossAttackBlockCost: 30
+  BossHeavyAttackBlockCost: 70

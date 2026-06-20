@@ -6,9 +6,9 @@ public class PlayerConfig : ScriptableObject
     [Header("Конфигурации")]
     [SerializeField] private MovementConfig _movement;
     [SerializeField] private RotationConfig _rotation;
-
-	//TODO: add other configs
+    [SerializeField] private QuickStepConfig _quickStep;
 
     public MovementConfig Movement => _movement;
     public RotationConfig Rotation => _rotation;
+    public QuickStepConfig QuickStep => _quickStep;
 }

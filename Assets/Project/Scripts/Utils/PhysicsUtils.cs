@@ -2,7 +2,7 @@ using UnityEngine;
 
 public static class PhysicsUtils
 {
-	static public Vector3 CalculateDirectionVector(Vector2 input, Transform directionSource)
+	static public Vector3 CalculateDirectionVector(Vector3 input, Transform directionSource)
 	{
 		Vector3 forward = directionSource.forward;
 		Vector3 right = directionSource.right;

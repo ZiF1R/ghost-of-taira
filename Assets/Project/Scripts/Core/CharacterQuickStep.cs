@@ -5,11 +5,13 @@ public class CharacterQuickStep : MonoBehaviour
 	[SerializeField] private PlayerState _state;
 	[SerializeField] private QuickStepConfig _config;
 	[SerializeField] private CharacterController _controller;
+	[SerializeField] private CharacterMovement _movement;
 
 	private bool _isQuickStepping;
 	private float _elapsedTime;
-	private float _speed;
+
 	private Vector3 _direction;
+	private float _speed;
 
 	void Update()
 	{
@@ -33,6 +35,7 @@ public class CharacterQuickStep : MonoBehaviour
 
 		_elapsedTime = 0f;
 		_isQuickStepping = true;
+
 		_speed = _config.distance / _config.duration;
 		_direction = PhysicsUtils.CalculateDirectionVector(input, directionSource);
 
@@ -50,12 +53,12 @@ public class CharacterQuickStep : MonoBehaviour
 			return;
 		}
 
+		_movement.MoveForce(_direction, _speed);
+
 		//TODO: easing
 		// float easedT = TransitionEasing.Ease(
 		// 	_config.easing,
 		// 	_elapsedTime / _config.duration
 		// );
-
-		_controller.Move(_direction * _speed * Time.deltaTime);
 	}
 }

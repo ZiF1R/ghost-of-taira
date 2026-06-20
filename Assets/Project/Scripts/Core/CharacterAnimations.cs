@@ -7,7 +7,7 @@ public class CharacterAnimations : MonoBehaviour
 
 	public void UpdateAnimation(bool isRunning)
 	{
-		bool moving = !isRunning && (_controller.velocity.x != 0 || _controller.velocity.y !=0 );
+		bool moving = !isRunning && (_controller.velocity.x != 0 || _controller.velocity.z != 0 );
 
 		_animator.SetBool("Moving", moving);
 		_animator.SetBool("Running", isRunning);

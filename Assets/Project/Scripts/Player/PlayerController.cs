@@ -5,6 +5,7 @@ public class PlayerController : MonoBehaviour
 	[Header("Core")]
 	[SerializeField] private InputManager _input;
 	[SerializeField] private PlayerConfig _config;
+	[SerializeField] private PlayerState _state;
 	
 	[Header("Character mechanics")]
 	[SerializeField] private CharacterMovement _movement;
@@ -30,7 +31,12 @@ public class PlayerController : MonoBehaviour
 
 	void Update()
 	{
-		_movement.TryMove(_input.Movement, _cameraDirection, _input.RunHeld);
+		if (_input.RunHeld) _state.StartRunning();
+		else if (_state.IsRunning) _state.EndRunning();
+
+		if (!_state.IsQuickStepping)
+			_movement.TryMove(_input.Movement, _cameraDirection, _config.Movement.MoveSpeed);
+		
 		_rotation.UpdateLookDirection(_body, _input.Movement, _cameraDirection, _lockTarget.CurrentTarget);
 	}
 

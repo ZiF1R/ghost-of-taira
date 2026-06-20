@@ -687,6 +687,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   _input: {fileID: 827476569}
   _config: {fileID: 11400000, guid: fb7472426f4ee5a44a18a454ad821c87, type: 2}
+  _state: {fileID: 886870826}
   _movement: {fileID: 886870822}
   _rotation: {fileID: 886870827}
   _quickStep: {fileID: 886870829}
@@ -748,6 +749,7 @@ MonoBehaviour:
   _state: {fileID: 886870826}
   _config: {fileID: 11400000, guid: 31a9df44bafe112479702b1dc1d7eb94, type: 2}
   _controller: {fileID: 886870824}
+  _movement: {fileID: 886870822}
 --- !u!114 &886870830
 MonoBehaviour:
   m_ObjectHideFlags: 0

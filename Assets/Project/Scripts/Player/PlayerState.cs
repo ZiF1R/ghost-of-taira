@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class PlayerState : MonoBehaviour
 {
-	public bool CanMove => /*!IsQuickStepping &&*/ !IsHeavyAttacking;
-	// public bool CanRun => CanMove;
+	// public bool CanMove => /*!IsQuickStepping &&*/ !IsHeavyAttacking;
+	public bool CanMove => !IsQuickStepping && !IsHeavyAttacking;
 	public bool CanQuickStep => !IsRunning && !IsQuickStepping;
 	public bool CanAttack => !IsQuickStepping && !IsHeavyAttacking && !IsAttacking;
 	public bool CanHeavyAttack => !IsRunning && !IsQuickStepping && !IsBlocking && !IsAttacking && !IsMoving && !IsHeavyAttacking;

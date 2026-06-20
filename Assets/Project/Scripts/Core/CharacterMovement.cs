@@ -17,28 +17,62 @@ public class CharacterMovement : MonoBehaviour
 			_verticalVelocity += Physics.gravity.y * Time.deltaTime;
 	}
 
-	public bool TryMove(Vector2 input, Transform directionSource, bool isRunning = false)
+	public bool TryMove(Vector2 input, Transform directionSource, float speed)
 	{
-		float baseSpeed = _config.MoveSpeed;
+		float baseSpeed = speed;
 
-		if (TryUpdateRunning(isRunning))
-			baseSpeed *= _config.SprintMultiplier;
+		if (TryUpdateRunning()) baseSpeed *= _config.SprintMultiplier;
 
-		Vector3 horizontalVelocity = Vector3.zero;
+		TryUpdateMoving();
 
-		if ((input.x != 0f || input.y != 0f) && TryCheckMoveState())
-			horizontalVelocity = CalculateHorizontalVelocity(input, directionSource, baseSpeed);
+		_animator.UpdateAnimation(_state.IsRunning);
 
+		if (input == Vector2.zero || !_state.CanMove)
+		{
+			if (_controller.velocity.x != 0 || _controller.velocity.z != 0)
+			{
+				_controller.Move(Vector3.zero);
+			}
+
+			return false;
+		}
+
+		Move(input, directionSource, baseSpeed);
+
+		return true;
+	}
+
+	void Move(Vector2 input, Transform directionSource, float speed)
+	{
+		Vector3	horizontalVelocity = CalculateHorizontalVelocity(input, directionSource, speed);
+		Vector3 verticalVelocity = CalculateVerticalVelocity();
+		Vector3 velocity = horizontalVelocity + verticalVelocity;
+
+		_controller.Move(velocity * Time.deltaTime);
+	}
+
+	public void MoveForce(Vector3 direction, float speed)
+	{
+		Vector3	horizontalVelocity = direction * speed;
 		Vector3 verticalVelocity = CalculateVerticalVelocity();
 		Vector3 velocity = horizontalVelocity + verticalVelocity;
 
 		_controller.Move(velocity * Time.deltaTime);
 		_animator.UpdateAnimation(_state.IsRunning);
-
-		return true;
 	}
 
-	bool TryCheckMoveState()
+	Vector3 CalculateHorizontalVelocity(Vector2 movement, Transform directionSource, float speed)
+	{
+		Vector3 direction = PhysicsUtils.CalculateDirectionVector(movement, directionSource);
+		return direction * speed;
+	}
+
+	Vector3 CalculateVerticalVelocity()
+	{
+		return Vector3.up * _verticalVelocity;
+	}
+
+	bool TryUpdateMoving()
 	{
 		if (!_state.CanMove)
 		{
@@ -52,9 +86,9 @@ public class CharacterMovement : MonoBehaviour
 		return true;
 	}
 
-	bool TryUpdateRunning(bool isRunning)
+	bool TryUpdateRunning()
 	{
-		if (isRunning && _controller.isGrounded)
+		if (_state.IsRunning && _controller.isGrounded)
 		{
 			_state.StartRunning();
 			return true;
@@ -65,16 +99,5 @@ public class CharacterMovement : MonoBehaviour
 		}
 
 		return false;
-	}
-
-	Vector3 CalculateHorizontalVelocity(Vector2 movement, Transform directionSource, float speed)
-	{
-		Vector3 direction = PhysicsUtils.CalculateDirectionVector(movement, directionSource);
-		return direction * speed;
-	}
-
-	Vector3 CalculateVerticalVelocity()
-	{
-		return Vector3.up * _verticalVelocity;
 	}
 }

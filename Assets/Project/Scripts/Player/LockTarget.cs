@@ -17,19 +17,20 @@ public class LockTarget : MonoBehaviour
 				if (CurrentTarget && CurrentTarget == hit.collider.gameObject)
 				{
 					CurrentTarget = null;
+					_state.EndTargetLock();
 					return false;
 				} else
 				{
 					CurrentTarget = hit.collider.gameObject.transform;
+					_state.StartTargetLock();
 				}
 			} else
 			{
 				CurrentTarget = null;
+				_state.EndTargetLock();
 				return false;
 			}
 		}
-
-		_state.SetTargetLockState(true);
 
 		return true;
 	}

@@ -31,7 +31,7 @@ public class PlayerController : MonoBehaviour
 	void Update()
 	{
 		_movement.TryMove(_input.Movement, _cameraDirection, _input.RunHeld);
-		_rotation.UpdateLookDirection(_body, _input.Movement, _cameraDirection);
+		_rotation.UpdateLookDirection(_body, _input.Movement, _cameraDirection, _lockTarget.CurrentTarget);
 	}
 
 	void HandleQuickStep()

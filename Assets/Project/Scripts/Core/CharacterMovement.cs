@@ -19,9 +19,6 @@ public class CharacterMovement : MonoBehaviour
 
 	public bool TryMove(Vector2 input, Transform directionSource, bool isRunning = false)
 	{
-		if (!TryCheckMoveState())
-			return false;
-
 		float baseSpeed = _config.MoveSpeed;
 
 		if (TryUpdateRunning(isRunning))
@@ -29,7 +26,7 @@ public class CharacterMovement : MonoBehaviour
 
 		Vector3 horizontalVelocity = Vector3.zero;
 
-		if (input.x != 0f || input.y != 0f)
+		if ((input.x != 0f || input.y != 0f) && TryCheckMoveState())
 			horizontalVelocity = CalculateHorizontalVelocity(input, directionSource, baseSpeed);
 
 		Vector3 verticalVelocity = CalculateVerticalVelocity();
@@ -46,12 +43,12 @@ public class CharacterMovement : MonoBehaviour
 		if (!_state.CanMove)
 		{
 			if (_state.IsMoving)
-				_state.SetIsMoving(false);
+				_state.EndMoving();
 			
 			return false;
 		}
 
-		_state.SetIsMoving(true);
+		_state.StartMoving();
 		return true;
 	}
 
@@ -59,12 +56,12 @@ public class CharacterMovement : MonoBehaviour
 	{
 		if (isRunning && _controller.isGrounded)
 		{
-			_state.SetIsRunning(true);
+			_state.StartRunning();
 			return true;
 		}
 		else if (_state.IsRunning)
 		{
-			_state.SetIsRunning(false);
+			_state.EndRunning();
 		}
 
 		return false;

@@ -600,9 +600,9 @@ GameObject:
   - component: {fileID: 886870820}
   - component: {fileID: 886870822}
   - component: {fileID: 886870827}
-  - component: {fileID: 886870828}
   - component: {fileID: 886870829}
   - component: {fileID: 886870830}
+  - component: {fileID: 886870828}
   - component: {fileID: 886870825}
   - component: {fileID: 886870826}
   - component: {fileID: 886870824}
@@ -647,6 +647,7 @@ MonoBehaviour:
   _state: {fileID: 886870826}
   _config: {fileID: 11400000, guid: bd9dc543bb717b947b87c5b29bfcb0e7, type: 2}
   _controller: {fileID: 886870824}
+  _animator: {fileID: 886870828}
 --- !u!143 &886870824
 CharacterController:
   m_ObjectHideFlags: 0
@@ -718,7 +719,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterRotation
   _state: {fileID: 886870826}
   _config: {fileID: 11400000, guid: 27bda68e3966135459e092948ce0b3d8, type: 2}
-  _lockTarget: {fileID: 886870830}
 --- !u!114 &886870828
 MonoBehaviour:
   m_ObjectHideFlags: 0

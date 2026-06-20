@@ -4,12 +4,11 @@ public class CharacterRotation : MonoBehaviour
 {
 	[SerializeField] private PlayerState _state;
 	[SerializeField] private RotationConfig _config;
-	[SerializeField] private LockTarget _lockTarget;
 
-	public void UpdateLookDirection(Transform model, Vector2 input, Transform directionSource)
+	public void UpdateLookDirection(Transform model, Vector2 input, Transform directionSource, Transform target)
 	{
 		if (_state.IsTargetLocked)
-			LockTargetLook(model, _lockTarget.CurrentTarget);
+			TargetLook(model, target);
 		else
 			MovementLook(model, input, directionSource);
 	}
@@ -29,7 +28,7 @@ public class CharacterRotation : MonoBehaviour
 		}
 	}
 
-	public void LockTargetLook(Transform model, Transform directionSource)
+	public void TargetLook(Transform model, Transform directionSource)
 	{
 		Vector3 direction = directionSource.position - model.position;
 		direction.y = 0;

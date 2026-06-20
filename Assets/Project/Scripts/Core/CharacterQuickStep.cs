@@ -19,7 +19,7 @@ public class CharacterQuickStep : MonoBehaviour
 		UpdateQuickStep();
 	}
 
-	public bool TryStart(Vector2 direction, Transform directionSource)
+	public bool TryStart(Vector2 input, Transform directionSource)
 	{
 		// if (!_stamina.HasEnough(cost))
         // 	return;
@@ -34,20 +34,21 @@ public class CharacterQuickStep : MonoBehaviour
 		_elapsedTime = 0f;
 		_isQuickStepping = true;
 		_speed = _config.distance / _config.duration;
-		_direction = PhysicsUtils.CalculateDirectionVector(direction, directionSource);
+		_direction = PhysicsUtils.CalculateDirectionVector(input, directionSource);
 
 		return true;
 	}
 
 	void UpdateQuickStep()
 	{
+		_elapsedTime += Time.deltaTime;
+		
 		if (_elapsedTime >= _config.duration)
 		{
 			_isQuickStepping = false;
 			_state.EndQuickStep();
+			return;
 		}
-
-		_elapsedTime += Time.deltaTime;
 
 		//TODO: easing
 		// float easedT = TransitionEasing.Ease(

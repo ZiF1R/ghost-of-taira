@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerState : MonoBehaviour
 {
-	public bool CanMove => !IsQuickStepping && !IsHeavyAttacking;
+	public bool CanMove => /*!IsQuickStepping &&*/ !IsHeavyAttacking;
 	// public bool CanRun => CanMove;
 	public bool CanQuickStep => !IsRunning && !IsQuickStepping;
 	public bool CanAttack => !IsQuickStepping && !IsHeavyAttacking && !IsAttacking;
@@ -17,35 +17,15 @@ public class PlayerState : MonoBehaviour
     public bool IsBlocking { get; private set; }
     public bool IsTargetLocked { get; private set; }
 
-	public void SetIsMoving(bool value)
-	{
-		IsMoving = value;
-		IsQuickStepping = false;
-		IsHeavyAttacking = false;
-	}
+	public void StartMoving() => IsMoving = true;
+	public void EndMoving() => IsMoving = false;
 
-	public void SetIsRunning(bool value)
-	{
-		IsRunning = value;
-		IsHeavyAttacking = false;
-	}
+	public void StartRunning() => IsRunning = true;
+	public void EndRunning() => IsRunning = false;
 
-	public void SetTargetLockState(bool value)
-	{
-		IsTargetLocked = value;
-	}
+	public void StartTargetLock() => IsTargetLocked = true;
+	public void EndTargetLock() => IsTargetLocked = false;
 
-	public void StartQuickStep()
-	{
-		IsQuickStepping = true;
-		IsMoving = false;
-		IsAttacking = false;
-		IsHeavyAttacking = false;
-		IsBlocking = false;
-	}
-
-	public void EndQuickStep()
-	{
-		IsQuickStepping = false;
-	}
+	public void StartQuickStep() => IsQuickStepping = true;
+	public void EndQuickStep() => IsQuickStepping = false;
 }

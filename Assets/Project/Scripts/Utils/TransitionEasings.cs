@@ -41,6 +41,48 @@ public class TransitionEasing
 		};
 	}
 
+	public static float DerivativeEase(EaseType type, float t)
+	{
+		t = Mathf.Clamp01(t);
+		return type switch
+		{
+			EaseType.Linear => LinearDerivative(t),
+			EaseType.EaseInSine => EaseInSineDerivative(t),
+			EaseType.EaseOutSine => EaseOutSineDerivative(t),
+			EaseType.EaseInOutSine => EaseInOutSineDerivative(t),
+			EaseType.EaseInQuad => EaseInQuadDerivative(t),
+			EaseType.EaseOutQuad => EaseOutQuadDerivative(t),
+			EaseType.EaseInOutQuad => EaseInOutQuadDerivative(t),
+			EaseType.EaseInCubic => EaseInCubicDerivative(t),
+			EaseType.EaseOutCubic => EaseOutCubicDerivative(t),
+			EaseType.EaseInOutCubic => EaseInOutCubicDerivative(t),
+			EaseType.EaseInQuart => EaseInQuartDerivative(t),
+			EaseType.EaseOutQuart => EaseOutQuartDerivative(t),
+			EaseType.EaseInOutQuart => EaseInOutQuartDerivative(t),
+			EaseType.EaseInQuint => EaseInQuintDerivative(t),
+			EaseType.EaseOutQuint => EaseOutQuintDerivative(t),
+			EaseType.EaseInOutQuint => EaseInOutQuintDerivative(t),
+			EaseType.EaseInExpo => EaseInExpoDerivative(t),
+			EaseType.EaseOutExpo => EaseOutExpoDerivative(t),
+			EaseType.EaseInOutExpo => EaseInOutExpoDerivative(t),
+			EaseType.EaseInCirc => EaseInCircDerivative(t),
+			EaseType.EaseOutCirc => EaseOutCircDerivative(t),
+			EaseType.EaseInOutCirc => EaseInOutCircDerivative(t),
+			EaseType.EaseInBack => EaseInBackDerivative(t),
+			EaseType.EaseOutBack => EaseOutBackDerivative(t),
+			EaseType.EaseInOutBack => EaseInOutBackDerivative(t),
+
+			EaseType.EaseInElastic => NumericalDerivative(x => Ease(EaseType.EaseInElastic, x), t),
+			EaseType.EaseOutElastic => NumericalDerivative(x => Ease(EaseType.EaseOutElastic, x), t),
+			EaseType.EaseInOutElastic => NumericalDerivative(x => Ease(EaseType.EaseInOutElastic, x), t),
+			EaseType.EaseInBounce => NumericalDerivative(x => Ease(EaseType.EaseInBounce, x), t),
+			EaseType.EaseOutBounce => NumericalDerivative(x => Ease(EaseType.EaseOutBounce, x), t),
+			EaseType.EaseInOutBounce => NumericalDerivative(x => Ease(EaseType.EaseInOutBounce, x), t),
+
+			_ => LinearDerivative(t),
+		};
+	}
+
 	public static float Linear(float t)
 	{
 		return t;
@@ -226,6 +268,123 @@ public class TransitionEasing
 		return t < 0.5f ?
 			(1 - EaseOutBounce(1 - 2 * t)) / 2 :
 			(1 + EaseOutBounce(2 * t - 1)) / 2;
+	}
+	
+	public static float LinearDerivative(float t) => 1f;
+
+    public static float EaseInSineDerivative(float t) =>
+        Mathf.PI / 2f * Mathf.Cos(t * Mathf.PI / 2f);
+
+    public static float EaseOutSineDerivative(float t) =>
+        Mathf.PI / 2f * Mathf.Cos(t * Mathf.PI / 2f);
+
+    public static float EaseInOutSineDerivative(float t) =>
+        Mathf.PI / 2f * Mathf.Sin(t * Mathf.PI);
+
+    public static float EaseInQuadDerivative(float t) => 2f * t;
+
+    public static float EaseOutQuadDerivative(float t) => 2f * (1f - t);
+
+    public static float EaseInOutQuadDerivative(float t) =>
+        t < 0.5f ? 4f * t : 4f * (1f - t);
+
+    public static float EaseInCubicDerivative(float t) => 3f * t * t;
+
+    public static float EaseOutCubicDerivative(float t) => 3f * (1f - t) * (1f - t);
+
+    public static float EaseInOutCubicDerivative(float t) =>
+        t < 0.5f ? 12f * t * t : 12f * (1f - t) * (1f - t);
+
+    public static float EaseInQuartDerivative(float t) => 4f * t * t * t;
+
+    public static float EaseOutQuartDerivative(float t) => 4f * (1f - t) * (1f - t) * (1f - t);
+
+    public static float EaseInOutQuartDerivative(float t) =>
+        t < 0.5f ? 32f * t * t * t : 32f * (1f - t) * (1f - t) * (1f - t);
+
+    public static float EaseInQuintDerivative(float t) => 5f * t * t * t * t;
+
+    public static float EaseOutQuintDerivative(float t) => 5f * (1f - t) * (1f - t) * (1f - t) * (1f - t);
+
+    public static float EaseInOutQuintDerivative(float t) =>
+        t < 0.5f ? 80f * t * t * t * t : 80f * (1f - t) * (1f - t) * (1f - t) * (1f - t);
+
+    public static float EaseInExpoDerivative(float t) =>
+        Mathf.Pow(2f, 10f * (t - 1f)) * 10f * Mathf.Log(2f);
+
+    public static float EaseOutExpoDerivative(float t) =>
+        -Mathf.Pow(2f, -10f * t) * 10f * Mathf.Log(2f);
+
+    public static float EaseInOutExpoDerivative(float t)
+    {
+        if (t < 0.5f)
+            return 0.5f * Mathf.Pow(2f, 10f * (2f * t - 1f)) * 20f * Mathf.Log(2f);
+        else
+            return 0.5f * (-Mathf.Pow(2f, -10f * (2f * t - 1f)) * 20f * Mathf.Log(2f));
+    }
+
+    public static float EaseInCircDerivative(float t)
+    {
+        float sqrt = Mathf.Sqrt(1f - t * t);
+        return t / sqrt;
+    }
+
+    public static float EaseOutCircDerivative(float t)
+    {
+        float sqrt = Mathf.Sqrt(1f - (t - 1f) * (t - 1f));
+        return (1f - t) / sqrt;
+    }
+
+    public static float EaseInOutCircDerivative(float t)
+    {
+        if (t < 0.5f)
+        {
+            float sqrt = Mathf.Sqrt(1f - (2f * t) * (2f * t));
+            return 2f * t / sqrt;
+        }
+        else
+        {
+            float sqrt = Mathf.Sqrt(1f - (-2f * t + 2f) * (-2f * t + 2f));
+            return (2f - 2f * t) / sqrt;
+        }
+    }
+
+    public static float EaseInBackDerivative(float t)
+    {
+        const float c1 = 1.70158f;
+        const float c3 = c1 + 1f;
+        return c3 * t * t * (3f * t - 2f) + c1;
+    }
+
+    public static float EaseOutBackDerivative(float t)
+    {
+        const float c1 = 1.70158f;
+        const float c3 = c1 + 1f;
+        float u = 1f - t;
+        return c3 * u * u * (3f * u - 2f) + c1;
+    }
+
+    public static float EaseInOutBackDerivative(float t)
+    {
+        const float c1 = 1.70158f;
+        const float c2 = c1 * 1.525f;
+        if (t < 0.5f)
+        {
+            float u = 2f * t;
+            return 0.5f * (c2 * u * u * (3f * u - 2f) + c2);
+        }
+        else
+        {
+            float u = 2f * t - 2f;
+            return 0.5f * (c2 * u * u * (3f * u - 2f) + c2);
+        }
+    }
+
+	private static float NumericalDerivative(System.Func<float, float> func, float t, float h = 0.001f)
+	{
+		float t1 = Mathf.Clamp01(t + h);
+		float t2 = Mathf.Clamp01(t - h);
+		return (func(t1) - func(t2)) / (2f * h);
 	}
 }
 

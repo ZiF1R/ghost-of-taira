@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaminaConfig
   BasePoints: 100
   RegenerationPerSecond: 0.15
-  RegenerationDelay: 0.6
-  RunningCost: 0.1
+  RegenerationDelay: 0.5
+  TiredCooldown: 1
+  RunningCost: 0.07
   QuickStepCost: 20
   AttackCost: 15
   HeavyAttackCost: 60

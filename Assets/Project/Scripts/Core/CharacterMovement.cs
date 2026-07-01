@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CharacterMovement : MonoBehaviour
 {
-	[SerializeField] private PlayerState _state;
+	[SerializeField] private CharacterCombatState _state;
 	[SerializeField] private MovementConfig _config;
 	[SerializeField] private CharacterController _controller;
 	[SerializeField] private CharacterAnimations _animator;

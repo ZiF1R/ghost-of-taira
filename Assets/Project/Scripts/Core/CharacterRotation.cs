@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CharacterRotation : MonoBehaviour
 {
-	[SerializeField] private PlayerState _state;
+	[SerializeField] private CharacterCombatState _state;
 	[SerializeField] private RotationConfig _config;
 
 	public void UpdateLookDirection(Transform model, Vector2 input, Transform directionSource, Transform target)

@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class LockTarget : MonoBehaviour
 {
-	[SerializeField] private PlayerState _state;
+	[SerializeField] private CharacterCombatState _state;
 	public Transform CurrentTarget { get; private set; }
 
 	public bool TryLockTarget()

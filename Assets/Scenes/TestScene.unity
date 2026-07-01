@@ -1173,21 +1173,6 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &886870833
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 886870819}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed23e41d5f75c60419c43bdb10424733, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterHealth
-  _maxHealth: 100
-  _state: {fileID: 886870832}
-  _attack: {fileID: 2141925507}
 --- !u!114 &886870825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1207,7 +1192,7 @@ MonoBehaviour:
   _rotation: {fileID: 886870827}
   _quickStep: {fileID: 886870829}
   _lockTarget: {fileID: 886870830}
-  _attack: {fileID: 2141925507}
+  _attack: {fileID: 5866666019907144978}
   _cameraDirection: {fileID: 1814423262}
   _body: {fileID: 543450651591858027}
 --- !u!114 &886870827
@@ -1293,6 +1278,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 610e2f1c5943e4248b22adc2d5611396, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterCombatState
+--- !u!114 &886870833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 886870819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed23e41d5f75c60419c43bdb10424733, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterHealth
+  _maxHealth: 100
+  _state: {fileID: 886870832}
+  _attack: {fileID: 5866666019907144978}
 --- !u!1 &915617588
 GameObject:
   m_ObjectHideFlags: 0
@@ -2964,23 +2964,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1739208524}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2141925507
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 919132147940724177}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6af1ddcfab2bb5d48ba1514ce52d3e65, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterAttack
-  _state: {fileID: 886870832}
-  _animator: {fileID: 886870828}
-  _stamina: {fileID: 886870831}
-  _hitbox: {fileID: 7790008018354780535}
-  _weaponData: {fileID: 11400000, guid: f3a4b5c6d7e84901abcdef0123456789, type: 2}
 --- !u!1 &86648107530227612
 GameObject:
   m_ObjectHideFlags: 0
@@ -3471,7 +3454,7 @@ GameObject:
   m_Component:
   - component: {fileID: 543450651591858027}
   - component: {fileID: 5866666019907144977}
-  - component: {fileID: 2141925507}
+  - component: {fileID: 5866666019907144978}
   m_Layer: 0
   m_Name: Ronin
   m_TagString: Untagged
@@ -5549,6 +5532,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5866666019907144978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919132147940724177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6af1ddcfab2bb5d48ba1514ce52d3e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAttack
+  _state: {fileID: 886870832}
+  _animator: {fileID: 886870828}
+  _stamina: {fileID: 886870831}
+  _hitbox: {fileID: 7790008018354780535}
+  _weapon: {fileID: 11400000, guid: 27613396154e5f540b73d0e05f36cb0d, type: 2}
 --- !u!4 &5958312859880348283
 Transform:
   m_ObjectHideFlags: 0

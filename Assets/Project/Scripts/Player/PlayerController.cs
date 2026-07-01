@@ -5,13 +5,14 @@ public class PlayerController : MonoBehaviour
 	[Header("Core")]
 	[SerializeField] private InputManager _input;
 	[SerializeField] private PlayerConfig _config;
-	[SerializeField] private PlayerState _state;
+	[SerializeField] private CharacterCombatState _state;
 	
 	[Header("Character mechanics")]
 	[SerializeField] private CharacterMovement _movement;
 	[SerializeField] private CharacterRotation _rotation;
 	[SerializeField] private CharacterQuickStep _quickStep;
 	[SerializeField] private LockTarget _lockTarget;
+	[SerializeField] private CharacterAttack _attack;
 
 	[Header("Refernces")]
 	[SerializeField] private Transform _cameraDirection;
@@ -21,12 +22,14 @@ public class PlayerController : MonoBehaviour
 	{
 		_input.OnQuickStepPerformed += HandleQuickStep;
 		_input.OnLockTargetPerformed += HandleLockTarget;
+		_input.OnAttackPerformed += HandleAttack;
 	}
 
 	void OnDestroy()
 	{
 		_input.OnQuickStepPerformed -= HandleQuickStep;
 		_input.OnLockTargetPerformed -= HandleLockTarget;
+		_input.OnAttackPerformed -= HandleAttack;
 	}
 
 	void Update()
@@ -50,5 +53,10 @@ public class PlayerController : MonoBehaviour
 		//TODO: set target only until max distance, check if player approaches to enemy while lock target or not
 
 		_lockTarget.TryLockTarget();
+	}
+
+	void HandleAttack()
+	{
+		_attack.TryLightAttack();
 	}
 }

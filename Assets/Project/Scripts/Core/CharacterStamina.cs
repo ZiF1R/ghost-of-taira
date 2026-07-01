@@ -50,10 +50,7 @@ public class CharacterStamina : MonoBehaviour
 		return true;
 	}
 
-	bool HasEnough(float cost)
-	{
-		return cost <= _currentStamina;
-	}
+	public bool HasEnough(float cost) => cost <= _currentStamina;
 
 	void StartRegeneration()
 	{

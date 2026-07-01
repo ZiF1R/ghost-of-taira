@@ -13,4 +13,14 @@ public class CharacterAnimations : MonoBehaviour
 		_animator.SetBool("Running", isRunning);
 		_animator.SetBool("Falling", !_controller.isGrounded);
 	}
+
+	public void TriggerLightAttack()
+	{
+		_animator.SetTrigger("Attack");
+	}
+
+	public void TriggerHeavyAttack()
+	{
+		_animator.SetTrigger("HeavyAttack");
+	}
 }

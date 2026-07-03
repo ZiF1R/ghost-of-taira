@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: KatanaHeavyAttackData
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   StaminaAction: 3
-  Damage: 65
+  Damage: 75
   PoiseDamage: 50
   IsHeavy: 0
   CancelWindowStart: 0.15

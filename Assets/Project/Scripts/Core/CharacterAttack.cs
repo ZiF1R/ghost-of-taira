@@ -96,4 +96,20 @@ public class CharacterAttack : MonoBehaviour
 
 		damageable.TakeDamage(DamageInfo.FromAttack(attack, gameObject));
 	}
+
+		
+	// [SerializeField] private CharacterCombatState _state;
+	// [SerializeField] private CharacterAttack _attack;
+
+		// TryInterruptAttack(info);
+
+
+	// void TryInterruptAttack(DamageInfo info)
+	// {
+	// 	if (_state == null || _attack == null)
+	// 		return;
+
+	// 	if (_state.IsAttacking && info.IsHeavy)
+	// 		_attack.CancelActiveAttack();
+	// }
 }

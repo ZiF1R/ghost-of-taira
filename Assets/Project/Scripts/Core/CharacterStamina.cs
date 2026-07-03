@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class CharacterStamina : MonoBehaviour
+public class CharacterStamina : MonoBehaviour, IBarValue
 {
 	[SerializeField] private StaminaConfig _config;
 
@@ -10,10 +10,10 @@ public class CharacterStamina : MonoBehaviour
 	private float _currentStamina;
 	private Coroutine _regenCoroutine;
 
-    public float MaxStamina => _stamina;
-	public float CurrentStamina => _currentStamina;
+    public float MaxValue => _stamina;
+	public float CurrentValue => _currentStamina;
 
-	public event Action<float, float> OnStaminaChanged;
+	public event Action<float, float> OnValueChanged;
 	
 	public enum ActionType
 	{
@@ -32,7 +32,7 @@ public class CharacterStamina : MonoBehaviour
 		_config.Initialize();
 		_stamina = _config.BasePoints;
 		_currentStamina = _stamina;
-        OnStaminaChanged?.Invoke(_currentStamina, _stamina);
+        OnValueChanged?.Invoke(_currentStamina, _stamina);
 	}
 
 	public bool TrySpend(ActionType action)
@@ -43,7 +43,7 @@ public class CharacterStamina : MonoBehaviour
 			return false;
 
 		_currentStamina -= cost;
-		OnStaminaChanged?.Invoke(_currentStamina, _stamina);
+		OnValueChanged?.Invoke(_currentStamina, _stamina);
 
 		StartRegeneration();
 
@@ -68,7 +68,7 @@ public class CharacterStamina : MonoBehaviour
 		{
 			_currentStamina = Mathf.Min(_currentStamina + _stamina * _config.RegenerationPerSecond * Time.deltaTime, _stamina);
 
-			OnStaminaChanged?.Invoke(_currentStamina, _stamina);
+			OnValueChanged?.Invoke(_currentStamina, _stamina);
 
 			yield return null;
 		}

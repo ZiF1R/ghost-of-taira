@@ -1,34 +1,34 @@
 using System;
 using UnityEngine;
 
-public class CharacterHealth : MonoBehaviour, IDamageable
+public class CharacterHealth : MonoBehaviour, IDamageable, IBarValue
 {
 	[SerializeField] private float _maxHealth = 100f;
 	[SerializeField] private CharacterCombatState _state;
 	[SerializeField] private CharacterAttack _attack;
 
-	public float MaxHealth => _maxHealth;
-	public float CurrentHealth { get; private set; }
+	public float MaxValue => _maxHealth;
+	public float CurrentValue { get; private set; }
 
-	public event Action<float, float> OnHealthChanged;
+	public event Action<float, float> OnValueChanged;
 	public event Action OnDeath;
 
 	void Awake()
 	{
-		CurrentHealth = _maxHealth;
+		CurrentValue = _maxHealth;
 	}
 
 	public void TakeDamage(DamageInfo info)
 	{
-		if (CurrentHealth <= 0f)
+		if (CurrentValue <= 0f)
 			return;
 
 		TryInterruptAttack(info);
 
-		CurrentHealth = Mathf.Max(0f, CurrentHealth - info.Amount);
-		OnHealthChanged?.Invoke(CurrentHealth, _maxHealth);
+		CurrentValue = Mathf.Max(0f, CurrentValue - info.Amount);
+		OnValueChanged?.Invoke(CurrentValue, _maxHealth);
 
-		if (CurrentHealth <= 0f)
+		if (CurrentValue <= 0f)
 			OnDeath?.Invoke();
 	}
 

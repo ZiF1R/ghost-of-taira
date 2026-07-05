@@ -19,7 +19,7 @@ MonoBehaviour:
   RunningCost: 0.07
   QuickStepCost: 20
   AttackCost: 15
-  HeavyAttackCost: 60
+  HeavyAttackCost: 45
   EnemyAttackBlockCost: 20
   EnemyHeavyAttackBlockCost: 40
   BossAttackBlockCost: 30

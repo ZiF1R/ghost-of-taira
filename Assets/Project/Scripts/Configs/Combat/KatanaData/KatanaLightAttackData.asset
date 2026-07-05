@@ -16,4 +16,4 @@ MonoBehaviour:
   Damage: 35
   PoiseDamage: 10
   IsHeavy: 0
-  CancelWindowStart: 0.15
+  CancelWindowStart: 0.3

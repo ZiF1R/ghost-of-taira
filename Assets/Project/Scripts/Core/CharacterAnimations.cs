@@ -23,4 +23,11 @@ public class CharacterAnimations : MonoBehaviour
 	{
 		_animator.SetTrigger("HeavyAttack");
 	}
+
+	public void ResetToIdle()
+	{
+		_animator.ResetTrigger("Attack");
+		_animator.ResetTrigger("HeavyAttack");
+		_animator.CrossFade("Idle", 0.05f);
+	}
 }

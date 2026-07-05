@@ -6,7 +6,7 @@ public class CharacterCombatState : MonoBehaviour
 	public bool CanRun => CanMove && !IsTired;
 	public bool CanQuickStep => !IsRunning && !IsQuickStepping;
 	public bool CanAttack => !IsQuickStepping && !IsHeavyAttacking && !IsAttacking && !IsRunning;
-	public bool CanHeavyAttack => !IsRunning && !IsQuickStepping && !IsBlocking && !IsAttacking && !IsMoving && !IsHeavyAttacking;
+	public bool CanHeavyAttack => !IsRunning && !IsQuickStepping && !IsBlocking && !IsAttacking && !IsHeavyAttacking;
 	public bool CanDodge => !IsQuickStepping && !IsAttacking && !IsHeavyAttacking;
 
 	public bool IsMoving { get; private set; }

@@ -15,5 +15,5 @@ MonoBehaviour:
   StaminaAction: 3
   Damage: 75
   PoiseDamage: 50
-  IsHeavy: 0
-  CancelWindowStart: 0.15
+  IsHeavy: 1
+  CancelWindowStart: 0.4

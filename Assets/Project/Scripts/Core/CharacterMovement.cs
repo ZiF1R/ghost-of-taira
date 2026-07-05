@@ -17,7 +17,6 @@ public class CharacterMovement : MonoBehaviour
 		else
 			_verticalVelocity += Physics.gravity.y * Time.deltaTime;
 
-
 		//! fix - create cooldown for running after stamina is empty
 		if (_state.IsRunning && _state.CanRun)
 		{
@@ -43,10 +42,7 @@ public class CharacterMovement : MonoBehaviour
 
 		if (input == Vector2.zero || !_state.CanMove)
 		{
-			if (_controller.velocity.x != 0 || _controller.velocity.z != 0)
-			{
-				_controller.Move(Vector3.zero);
-			}
+       		_controller.Move(Vector3.up * _verticalVelocity * Time.deltaTime);
 
 			return false;
 		}

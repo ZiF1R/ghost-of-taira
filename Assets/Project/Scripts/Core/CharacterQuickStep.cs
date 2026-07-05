@@ -7,6 +7,7 @@ public class CharacterQuickStep : MonoBehaviour
 	[SerializeField] private CharacterController _controller;
 	[SerializeField] private CharacterMovement _movement;
 	[SerializeField] private CharacterStamina _stamina;
+	[SerializeField] private CharacterAttack _attack;
 
 	private float _elapsedTime;
 
@@ -23,7 +24,18 @@ public class CharacterQuickStep : MonoBehaviour
 
 	public bool TryStart(Vector2 input, Transform directionSource)
 	{
-		if (!_controller.isGrounded || !_state.CanQuickStep)
+		if (!_controller.isGrounded)
+			return false;
+
+		if (_state.IsHeavyAttacking)
+		{
+			if (_attack != null && _attack.CanCancelHeavyAttack())
+				_attack.CancelActiveAttack();
+			else
+				return false;
+		}
+
+		if (!_state.CanQuickStep)
 			return false;
 
 		if (!_stamina.TrySpend(CharacterStamina.ActionType.QuickStep))

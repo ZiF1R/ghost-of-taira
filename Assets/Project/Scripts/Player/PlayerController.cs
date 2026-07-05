@@ -22,14 +22,16 @@ public class PlayerController : MonoBehaviour
 	{
 		_input.OnQuickStepPerformed += HandleQuickStep;
 		_input.OnLockTargetPerformed += HandleLockTarget;
-		_input.OnAttackPerformed += HandleAttack;
+		_input.OnAttackPerformed += HandleLightAttack;
+		_input.OnHeavyAttackPerformed += HandleHeavyAttack;
 	}
 
 	void OnDestroy()
 	{
 		_input.OnQuickStepPerformed -= HandleQuickStep;
 		_input.OnLockTargetPerformed -= HandleLockTarget;
-		_input.OnAttackPerformed -= HandleAttack;
+		_input.OnAttackPerformed -= HandleLightAttack;
+		_input.OnHeavyAttackPerformed -= HandleHeavyAttack;
 	}
 
 	void Update()
@@ -55,8 +57,13 @@ public class PlayerController : MonoBehaviour
 		_lockTarget.TryLockTarget();
 	}
 
-	void HandleAttack()
+	void HandleLightAttack()
 	{
 		_attack.TryLightAttack();
+	}
+
+	void HandleHeavyAttack()
+	{
+		_attack.TryHeavyAttack();
 	}
 }

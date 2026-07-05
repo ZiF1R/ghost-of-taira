@@ -11,6 +11,7 @@ public class InputManager : MonoBehaviour
 	public bool RunHeld => _controls.Player.Run.IsPressed();
 
 	public event Action OnAttackPerformed;
+	public event Action OnHeavyAttackPerformed;
 	public event Action OnQuickStepPerformed;
 	public event Action OnLockTargetPerformed;
 
@@ -25,7 +26,13 @@ public class InputManager : MonoBehaviour
 
 	void InitPlayerActions()
 	{
-		_controls.Player.Attack.performed += ctx => OnAttackPerformed?.Invoke();
+		_controls.Player.Attack.performed += ctx =>
+		{
+			if (Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.rightCtrlKey.isPressed)
+				OnHeavyAttackPerformed?.Invoke();
+			else
+				OnAttackPerformed?.Invoke();
+		};
 		_controls.Player.QuickStep.performed += ctx => OnQuickStepPerformed?.Invoke();
 		_controls.Player.LockTarget.performed += ctx => OnLockTargetPerformed?.Invoke();
 	}

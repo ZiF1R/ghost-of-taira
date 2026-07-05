@@ -1613,6 +1613,7 @@ MonoBehaviour:
   _controller: {fileID: 886870824}
   _movement: {fileID: 886870822}
   _stamina: {fileID: 886870831}
+  _attack: {fileID: 5866666019907144978}
 --- !u!114 &886870830
 MonoBehaviour:
   m_ObjectHideFlags: 0

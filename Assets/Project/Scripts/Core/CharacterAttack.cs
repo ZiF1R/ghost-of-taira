@@ -10,10 +10,17 @@ public class CharacterAttack : MonoBehaviour
 	[SerializeField] private WeaponData _weapon;
 
 	private AttackData _activeAttack;
+	private float _heavyAttackElapsed;
 
 	void Start()
 	{
 		_hitbox.OnHit += HandleWeaponHit;
+	}
+
+	void Update()
+	{
+		if (_state.IsHeavyAttacking)
+			_heavyAttackElapsed += Time.deltaTime;
 	}
 
 	void OnDestroy()
@@ -21,12 +28,27 @@ public class CharacterAttack : MonoBehaviour
 		_hitbox.OnHit -= HandleWeaponHit;
 	}
 
+	// Animation Events
+	public void StartAttackAnimation() => OnAttackStart();
+	public void OnWeaponHitStart() => OnHitStart();
+	public void OnWeaponHitEnd() => OnHitEnd();
+	public void EndAttackAnimation() => OnAttackEnd();
+	// Animation Events
+
+	public bool CanCancelHeavyAttack()
+	{
+		return _activeAttack != null && _activeAttack.IsHeavy && _heavyAttackElapsed >= _activeAttack.CancelWindowStart;
+	}
+
 	public void TryLightAttack()
 	{
 		if (!_state.CanAttack || _weapon == null || _weapon.LightAttack == null)
 			return;
 
-		TryStartAttack(_weapon.LightAttack, _animator.TriggerLightAttack);
+		bool attackStarted = TryStartAttack(_weapon.LightAttack, _animator.TriggerLightAttack);
+
+		if (attackStarted)
+			_state.StartAttack();
 	}
 
 	public void TryHeavyAttack()
@@ -34,33 +56,35 @@ public class CharacterAttack : MonoBehaviour
 		if (!_state.CanHeavyAttack || _weapon == null || _weapon.HeavyAttack == null)
 			return;
 
-		TryStartAttack(_weapon.HeavyAttack, _animator.TriggerHeavyAttack);
+		bool attackStarted = TryStartAttack(_weapon.HeavyAttack, _animator.TriggerHeavyAttack);
+
+		if (attackStarted)
+			_state.StartHeavyAttack();
 	}
 
 	public void TryInitiate() => TryLightAttack();
 
-	void TryStartAttack(AttackData attack, Action triggerAnimation)
+	bool TryStartAttack(AttackData attack, Action triggerAnimation)
 	{
 		if (!_stamina.TrySpend(attack.StaminaAction))
-			return;
+			return false;
 
 		_activeAttack = attack;
+		_heavyAttackElapsed = 0f;
 		triggerAnimation();
+
+		return true;
 	}
 
 	public void CancelActiveAttack()
 	{
 		_hitbox.EndSwing();
+		_animator.ResetToIdle();
 		_state.EndAttack();
 		_state.EndHeavyAttack();
 		_activeAttack = null;
+		_heavyAttackElapsed = 0f;
 	}
-
-	// Animation Events — имена сохранены для уже настроенного аниматора
-	public void StartAttackAnimation() => OnAttackStart();
-	public void OnWeaponHitStart() => OnHitStart();
-	public void OnWeaponHitEnd() => OnHitEnd();
-	public void EndAttackAnimation() => OnAttackEnd();
 
 	public void OnAttackStart()
 	{
@@ -86,6 +110,7 @@ public class CharacterAttack : MonoBehaviour
 		_state.EndAttack();
 		_state.EndHeavyAttack();
 		_activeAttack = null;
+		_heavyAttackElapsed = 0f;
 	}
 
 	void HandleWeaponHit(Collider hit, AttackData attack)
@@ -96,20 +121,4 @@ public class CharacterAttack : MonoBehaviour
 
 		damageable.TakeDamage(DamageInfo.FromAttack(attack, gameObject));
 	}
-
-		
-	// [SerializeField] private CharacterCombatState _state;
-	// [SerializeField] private CharacterAttack _attack;
-
-		// TryInterruptAttack(info);
-
-
-	// void TryInterruptAttack(DamageInfo info)
-	// {
-	// 	if (_state == null || _attack == null)
-	// 		return;
-
-	// 	if (_state.IsAttacking && info.IsHeavy)
-	// 		_attack.CancelActiveAttack();
-	// }
 }

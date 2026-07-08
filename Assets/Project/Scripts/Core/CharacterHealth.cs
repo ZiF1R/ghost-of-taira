@@ -21,6 +21,7 @@ public class CharacterHealth : MonoBehaviour, IDamageable, IBarValue
 		if (CurrentValue <= 0f)
 			return;
 
+		Debug.Log($"Hit {info.Amount}");
 		CurrentValue = Mathf.Max(0f, CurrentValue - info.Amount);
 		OnValueChanged?.Invoke(CurrentValue, _maxHealth);
 

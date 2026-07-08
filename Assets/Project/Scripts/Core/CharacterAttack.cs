@@ -113,6 +113,7 @@ public class CharacterAttack : MonoBehaviour
 		_heavyAttackElapsed = 0f;
 	}
 
+	//! fix: multiple damage per attack
 	void HandleWeaponHit(Collider hit, AttackData attack)
 	{
 		var damageable = hit.GetComponentInParent<IDamageable>();

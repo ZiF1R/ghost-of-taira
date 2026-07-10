@@ -1,82 +1,88 @@
 using UnityEngine;
 
-namespace EnemyAI.States
+public class EnemyAttackState : IState
 {
-    public class EnemyAttackState : IState
+    private EnemyController _controller;
+    private bool _attackAnimationEnded;
+    private float _stateStartTime;
+
+    public EnemyAttackState(EnemyController controller)
     {
-		[SerializeField] private WeaponData _weapon;
-        private EnemyController _controller;
-        private float _stateStartTime;
-        private bool _hasDealtDamage;
+        this._controller = controller;
+    }
 
-        public EnemyAttackState(EnemyController controller)
+    public void Enter()
+    {
+        _attackAnimationEnded = false;
+        _stateStartTime = Time.time;
+        _controller.StopMovement();
+
+        _controller.FaceTarget(_controller.playerTransform != null
+            ? _controller.playerTransform.position
+            : _controller.transform.position + _controller.transform.forward);
+
+        if (_controller.animator != null)
+            _controller.animator.SetTrigger(_controller.data.attackAnimationTrigger);
+    }
+
+    public void Update()
+    {
+        if (_controller.playerTransform == null)
         {
-            this._controller = controller;
+            _controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Chase);
+            return;
         }
 
-        public void Enter()
+        _controller.FaceTarget(_controller.playerTransform.position);
+
+        if (!_attackAnimationEnded && Time.time - _stateStartTime >= _controller.data.attackDuration)
         {
-            _stateStartTime = Time.time;
-            _hasDealtDamage = false;
-
-            _controller.StopMovement();
-            _controller.FaceTarget(_controller.playerTransform != null
-                ? _controller.playerTransform.position
-                : _controller.transform.position + _controller.transform.forward);
-
-            if (_controller.animator != null)
-                _controller.animator.SetTrigger(_controller.data.attackAnimationTrigger);
+            _attackAnimationEnded = true;
         }
 
-        public void Update()
+        if (_attackAnimationEnded)
         {
-            if (_controller.playerTransform == null)
-            {
-                _controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Idle);
-                return;
-            }
-
-            _controller.FaceTarget(_controller.playerTransform.position);
-
-            float elapsed = Time.time - _stateStartTime;
-
-            if (!_hasDealtDamage && elapsed >= _controller.data.attackWindUp)
-            {
-                DealDamage();
-                _hasDealtDamage = true;
-            }
-
-            if (elapsed >= _controller.data.attackWindUp + _controller.data.attackRecovery)
-            {
-                if (_controller.IsPlayerDetected)
-                    _controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Chase);
-                else
-                    _controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Idle);
-            }
+            _controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Chase);
         }
+    }
 
-        private void DealDamage()
-        {
-            if (_controller.playerTransform == null) return;
+    public void FixedUpdate()
+    {
+    }
 
-            float distance = _controller.DistanceToPlayer;
-            if (distance > _controller.data.attackRange + 0.5f) return;
+    public void Exit()
+    {
+        OnWeaponHitEnd();
+        ResetAnimatorTrigger();
+        _controller.lastAttackTime = Time.time;
+    }
 
-            IDamageable damageable = _controller.playerTransform.GetComponent<IDamageable>();
-            if (damageable != null)
-			{
-                damageable.TakeDamage(DamageInfo.FromAttack(_weapon.LightAttack, _controller.gameObject));
-			}
-        }
+    public void OnAttackAnimationStart()
+    {
+        _attackAnimationEnded = false;
+    }
 
-        public void FixedUpdate()
-        {
-        }
+    public void OnWeaponHitStart()
+    {
+        if (_controller.weaponHitbox != null && _controller.data.weapon != null && _controller.data.weapon.LightAttack != null)
+            _controller.weaponHitbox.BeginSwing(_controller.data.weapon.LightAttack);
+    }
 
-        public void Exit()
-        {
-            if (_controller.animator != null)
-                _controller.animator.ResetTrigger(_controller.data.attackAnimationTrigger);
-        }
+    public void OnWeaponHitEnd()
+    {
+        if (_controller.weaponHitbox != null)
+            _controller.weaponHitbox.EndSwing();
+    }
+
+    public void OnAttackAnimationEnd()
+    {
+        _attackAnimationEnded = true;
+        ResetAnimatorTrigger();
+    }
+
+    public void ResetAnimatorTrigger()
+    {
+        if (_controller.animator != null)
+            _controller.animator.ResetTrigger(_controller.data.attackAnimationTrigger);
     }
 }

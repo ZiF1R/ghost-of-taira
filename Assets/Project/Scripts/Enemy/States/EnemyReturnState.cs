@@ -1,45 +1,54 @@
 using UnityEngine;
 
-namespace EnemyAI.States
+public class EnemyReturnState : IState
 {
-    public class EnemyReturnState : IState
+    private EnemyController controller;
+
+    public EnemyReturnState(EnemyController controller)
     {
-        private EnemyController controller;
+        this.controller = controller;
+    }
 
-        public EnemyReturnState(EnemyController controller)
+    public void Enter()
+    {
+    }
+
+    public void Update()
+    {
+        if (controller.IsPlayerDetected && controller.DistanceToPlayer < controller.data.detectionRange)
         {
-            this.controller = controller;
+            controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Chase);
+            return;
         }
 
-        public void Enter()
+        controller.Move(controller.StartPosition, controller.data.chaseSpeed);
+        controller.FaceTarget(controller.StartPosition);
+
+        float distanceToStart = Vector3.Distance(controller.transform.position, controller.StartPosition);
+        if (distanceToStart < 0.5f)
         {
+            controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Idle);
         }
+    }
 
-        public void Update()
-        {
-            if (controller.IsPlayerDetected && controller.DistanceToPlayer < controller.data.detectionRange)
-            {
-                controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Chase);
-                return;
-            }
+    public void FixedUpdate()
+    {
+    }
 
-            controller.Move(controller.StartPosition, controller.data.chaseSpeed);
-            controller.FaceTarget(controller.StartPosition);
+    public void Exit()
+    {
+        controller.StopMovement();
+    }
 
-            float distanceToStart = Vector3.Distance(controller.transform.position, controller.StartPosition);
-            if (distanceToStart < 0.5f)
-            {
-                controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Idle);
-            }
-        }
+    public void OnWeaponHitStart()
+    {
+    }
 
-        public void FixedUpdate()
-        {
-        }
+    public void OnWeaponHitEnd()
+    {
+    }
 
-        public void Exit()
-        {
-            controller.StopMovement();
-        }
+    public void OnAttackAnimationEnd()
+    {
     }
 }

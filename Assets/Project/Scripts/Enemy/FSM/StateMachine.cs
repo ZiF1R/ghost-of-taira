@@ -1,38 +1,37 @@
 using UnityEngine;
 
-namespace EnemyAI
+public abstract class StateMachine : MonoBehaviour
 {
-    public abstract class StateMachine : MonoBehaviour
+    protected IState currentState;
+
+    public IState CurrentState => currentState;
+
+    public void Initialize(IState startState)
     {
-        protected IState currentState;
+        currentState = startState;
+        currentState.Enter();
+    }
 
-        public void Initialize(IState startState)
-        {
-            currentState = startState;
+    public void ChangeState(IState newState)
+    {
+        if (currentState != null)
+            currentState.Exit();
+
+        currentState = newState;
+
+        if (currentState != null)
             currentState.Enter();
-        }
+    }
 
-        public void ChangeState(IState newState)
-        {
-            if (currentState != null)
-                currentState.Exit();
+    private void Update()
+    {
+        if (currentState != null)
+            currentState.Update();
+    }
 
-            currentState = newState;
-
-            if (currentState != null)
-                currentState.Enter();
-        }
-
-        private void Update()
-        {
-            if (currentState != null)
-                currentState.Update();
-        }
-
-        private void FixedUpdate()
-        {
-            if (currentState != null)
-                currentState.FixedUpdate();
-        }
+    private void FixedUpdate()
+    {
+        if (currentState != null)
+            currentState.FixedUpdate();
     }
 }

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72beeafcd34a7e7499b062a28d133ee6, type: 3}
+  m_Name: FirstEnemyData
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  detectionRange: 8
+  loseDistance: 12
+  weapon: {fileID: 11400000, guid: 27613396154e5f540b73d0e05f36cb0d, type: 2}
+  attackRange: 2
+  attackWindUp: 0.3
+  attackRecovery: 0.5
+  attackAnimationTrigger: Attack
+  chaseSpeed: 3.5
+  rotationSpeed: 10
+  idleDuration: 3

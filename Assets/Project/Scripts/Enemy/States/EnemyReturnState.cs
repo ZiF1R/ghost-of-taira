@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class EnemyReturnState : IState
 {
-    private EnemyController controller;
+    private EnemyController _controller;
 
-    public EnemyReturnState(EnemyController controller)
+    public EnemyReturnState(EnemyController _controller)
     {
-        this.controller = controller;
+        this._controller = _controller;
     }
 
     public void Enter()
@@ -15,19 +15,19 @@ public class EnemyReturnState : IState
 
     public void Update()
     {
-        if (controller.IsPlayerDetected && controller.DistanceToPlayer < controller.data.detectionRange)
+        if (_controller.IsPlayerDetected && _controller.DistanceToPlayer < _controller.data.detectionRange)
         {
-            controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Chase);
+            _controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Chase);
             return;
         }
 
-        controller.Move(controller.StartPosition, controller.data.chaseSpeed);
-        controller.FaceTarget(controller.StartPosition);
+        _controller.Move(_controller.StartPosition, _controller.data.chaseSpeed);
+        _controller.FaceTarget(_controller.StartPosition);
 
-        float distanceToStart = Vector3.Distance(controller.transform.position, controller.StartPosition);
-        if (distanceToStart < 0.5f)
+        float distanceToStart = Vector3.Distance(_controller.transform.position, _controller.StartPosition);
+        if (distanceToStart < _controller.data.returnCompleteDistance)
         {
-            controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Idle);
+            _controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Idle);
         }
     }
 
@@ -37,7 +37,7 @@ public class EnemyReturnState : IState
 
     public void Exit()
     {
-        controller.StopMovement();
+        _controller.StopMovement();
     }
 
     public void OnWeaponHitStart()

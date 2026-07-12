@@ -17,7 +17,7 @@ public class InputManager : MonoBehaviour
 
 	void Awake()
 	{
-		DontDestroyOnLoad(gameObject);
+		// DontDestroyOnLoad(gameObject);
 
 		_controls = new GameControls();
 
@@ -26,15 +26,15 @@ public class InputManager : MonoBehaviour
 
 	void InitPlayerActions()
 	{
-		_controls.Player.Attack.performed += ctx =>
+		_controls.Player.Attack.started += ctx =>
 		{
 			if (Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.rightCtrlKey.isPressed)
 				OnHeavyAttackPerformed?.Invoke();
 			else
 				OnAttackPerformed?.Invoke();
 		};
-		_controls.Player.QuickStep.performed += ctx => OnQuickStepPerformed?.Invoke();
-		_controls.Player.LockTarget.performed += ctx => OnLockTargetPerformed?.Invoke();
+		_controls.Player.QuickStep.started += ctx => OnQuickStepPerformed?.Invoke();
+		_controls.Player.LockTarget.started += ctx => OnLockTargetPerformed?.Invoke();
 	}
 
 	private void OnEnable()

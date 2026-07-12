@@ -38,6 +38,8 @@ public class Ragdoll : MonoBehaviour
 			rb.isKinematic = state;
 		}
 		_animator.enabled = state;
-		_agent.enabled = state;
+
+		if (_agent != null)
+			_agent.enabled = state;
 	}
 }

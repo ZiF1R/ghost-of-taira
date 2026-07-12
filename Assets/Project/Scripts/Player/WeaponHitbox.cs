@@ -8,9 +8,10 @@ public class WeaponHitbox : MonoBehaviour
 
 	[SerializeField] private Collider _collider;
 	[SerializeField] private Transform _ownerRoot;
+    [SerializeField] private LayerMask _hitLayers;
 
 	private AttackData _currentAttack;
-	private readonly HashSet<Collider> _hitThisSwing = new();
+	private readonly HashSet<IDamageable> _hitThisSwing = new();
 
 	void Awake()
 	{
@@ -40,13 +41,20 @@ public class WeaponHitbox : MonoBehaviour
 
 	void OnTriggerEnter(Collider other)
 	{
-		if (_currentAttack == null || _hitThisSwing.Contains(other))
+		if (_currentAttack == null)
 			return;
+		
+        if (((1 << other.gameObject.layer) & _hitLayers) == 0)
+            return;
 
 		if (_ownerRoot != null && other.transform.IsChildOf(_ownerRoot))
 			return;
 
-		_hitThisSwing.Add(other);
+        IDamageable damageable = other.GetComponentInParent<IDamageable>();
+        if (damageable == null || _hitThisSwing.Contains(damageable))
+            return;
+
+		_hitThisSwing.Add(damageable);
 		OnHit?.Invoke(other, _currentAttack);
 	}
 }

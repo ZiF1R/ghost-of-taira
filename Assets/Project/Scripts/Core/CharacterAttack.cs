@@ -47,8 +47,8 @@ public class CharacterAttack : MonoBehaviour
 
 		bool attackStarted = TryStartAttack(_weapon.LightAttack, _animator.TriggerLightAttack);
 
-		if (attackStarted)
-			_state.StartAttack();
+		// if (attackStarted)
+		// 	_state.StartAttack();
 	}
 
 	public void TryHeavyAttack()
@@ -58,8 +58,8 @@ public class CharacterAttack : MonoBehaviour
 
 		bool attackStarted = TryStartAttack(_weapon.HeavyAttack, _animator.TriggerHeavyAttack);
 
-		if (attackStarted)
-			_state.StartHeavyAttack();
+		// if (attackStarted)
+		// 	_state.StartHeavyAttack();
 	}
 
 	public void TryInitiate() => TryLightAttack();

@@ -10,29 +10,32 @@ public class EnemyController : MonoBehaviour
     public EnemyData data;
     public Transform playerTransform;
     public Animator animator;
+    public Canvas enemyUi;
     public Transform[] patrolPoints;
 
     #endregion
 
-    #region Private Fields
-
-    private EnemyStateMachine stateMachine;
-    private Vector3 startPosition;
-    private NavMeshAgent agent;
-    private EnemyDetection detection;
     public WeaponHitbox weaponHitbox;
     public float lastAttackTime;
+	
+
+    #region Private Fields
+
+    private EnemyStateMachine _stateMachine;
+    private Vector3 _startPosition;
+    private NavMeshAgent _agent;
+    private EnemyDetection _detection;
     private CharacterHealth _health;
-    private bool isPlayerDetected;
+    private bool _isPlayerDetected;
     private bool _isDead;
 
     #endregion
 
     #region Properties
 
-    public Vector3 StartPosition => startPosition;
-    public EnemyStateMachine StateMachine => stateMachine;
-    public bool IsPlayerDetected => isPlayerDetected;
+    public Vector3 StartPosition => _startPosition;
+    public EnemyStateMachine StateMachine => _stateMachine;
+    public bool IsPlayerDetected => _isPlayerDetected;
     public float DistanceToPlayer
     {
         get
@@ -56,24 +59,24 @@ public class EnemyController : MonoBehaviour
         if (animator == null)
             Debug.LogError($"[{name}] Animator is not assigned!", this);
 
-        agent = GetComponent<NavMeshAgent>();
-        detection = GetComponentInChildren<EnemyDetection>();
+        _agent = GetComponent<NavMeshAgent>();
+        _detection = GetComponentInChildren<EnemyDetection>();
 
-        if (agent != null)
-            agent.updateRotation = false;
+        if (_agent != null)
+            _agent.updateRotation = false;
 
-        if (agent == null)
+        if (_agent == null)
             Debug.LogError($"[{name}] NavMeshAgent not found!", this);
     }
 
     private void Start()
     {
-        startPosition = transform.position;
+        _startPosition = transform.position;
 
-        if (detection != null)
+        if (_detection != null)
         {
-            detection.OnPlayerEnter += OnPlayerDetected;
-            detection.OnPlayerExit += OnPlayerLost;
+            _detection.OnPlayerEnter += OnPlayerDetected;
+            _detection.OnPlayerExit += OnPlayerLost;
         }
 
         if (weaponHitbox != null)
@@ -83,22 +86,22 @@ public class EnemyController : MonoBehaviour
         if (_health != null)
             _health.OnDeath += OnDeath;
 
-        stateMachine = gameObject.AddComponent<EnemyStateMachine>();
+        _stateMachine = gameObject.AddComponent<EnemyStateMachine>();
 
-        stateMachine.AddState(EnemyStateMachine.EnemyStateType.Idle, new EnemyIdleState(this));
-        stateMachine.AddState(EnemyStateMachine.EnemyStateType.Chase, new EnemyChaseState(this));
-        stateMachine.AddState(EnemyStateMachine.EnemyStateType.Attack, new EnemyAttackState(this));
-        stateMachine.AddState(EnemyStateMachine.EnemyStateType.Return, new EnemyReturnState(this));
+        _stateMachine.AddState(EnemyStateMachine.EnemyStateType.Idle, new EnemyIdleState(this));
+        _stateMachine.AddState(EnemyStateMachine.EnemyStateType.Chase, new EnemyChaseState(this));
+        _stateMachine.AddState(EnemyStateMachine.EnemyStateType.Attack, new EnemyAttackState(this));
+        _stateMachine.AddState(EnemyStateMachine.EnemyStateType.Return, new EnemyReturnState(this));
 
-        stateMachine.Initialize(EnemyStateMachine.EnemyStateType.Idle);
+        _stateMachine.Initialize(EnemyStateMachine.EnemyStateType.Idle);
     }
 
     private void OnDestroy()
     {
-        if (detection != null)
+        if (_detection != null)
         {
-            detection.OnPlayerEnter -= OnPlayerDetected;
-            detection.OnPlayerExit -= OnPlayerLost;
+            _detection.OnPlayerEnter -= OnPlayerDetected;
+            _detection.OnPlayerExit -= OnPlayerLost;
         }
 
         if (weaponHitbox != null)
@@ -114,14 +117,14 @@ public class EnemyController : MonoBehaviour
 
     private void OnPlayerDetected(Transform player)
     {
-        isPlayerDetected = true;
+        _isPlayerDetected = true;
         if (playerTransform == null)
             playerTransform = player;
     }
 
     private void OnPlayerLost()
     {
-        isPlayerDetected = false;
+        _isPlayerDetected = false;
     }
 
     #endregion
@@ -131,21 +134,22 @@ public class EnemyController : MonoBehaviour
     private void OnDeath()
     {
         _isDead = true;
+		enemyUi.enabled = false;
     }
 
     public void Move(Vector3 destination, float speed, float stoppingDistance = -1f)
     {
         if (_isDead) return;
 
-        if (agent != null && agent.isOnNavMesh)
+        if (_agent != null && _agent.isOnNavMesh)
         {
             if (stoppingDistance >= 0f)
-                agent.stoppingDistance = stoppingDistance;
+                _agent.stoppingDistance = stoppingDistance;
 
-            agent.SetDestination(destination);
-            agent.speed = speed;
-            agent.isStopped = false;
-            animator.SetFloat(SpeedHash, agent.velocity.magnitude);
+            _agent.SetDestination(destination);
+            _agent.speed = speed;
+            _agent.isStopped = false;
+            animator.SetFloat(SpeedHash, _agent.velocity.magnitude);
         }
     }
 
@@ -153,12 +157,12 @@ public class EnemyController : MonoBehaviour
     {
         if (_isDead) return;
 
-        if (agent != null && agent.isOnNavMesh)
+        if (_agent != null && _agent.isOnNavMesh)
         {
-            if (agent.hasPath)
-                agent.ResetPath();
+            if (_agent.hasPath)
+                _agent.ResetPath();
 
-            agent.isStopped = true;
+            _agent.isStopped = true;
             animator.SetFloat(SpeedHash, 0);
         }
     }

@@ -17,13 +17,19 @@ public class PlayerController : MonoBehaviour
 	[Header("Refernces")]
 	[SerializeField] private Transform _cameraDirection;
 	[SerializeField] private Transform _body;
+    [SerializeField] private CharacterHealth _health;
+
+	private bool _isDead = false;
 
 	void Start()
 	{
+		_isDead = false;
+
 		_input.OnQuickStepPerformed += HandleQuickStep;
 		_input.OnLockTargetPerformed += HandleLockTarget;
 		_input.OnAttackPerformed += HandleLightAttack;
 		_input.OnHeavyAttackPerformed += HandleHeavyAttack;
+		_health.OnDeath += OnDeath;
 	}
 
 	void OnDestroy()
@@ -32,10 +38,13 @@ public class PlayerController : MonoBehaviour
 		_input.OnLockTargetPerformed -= HandleLockTarget;
 		_input.OnAttackPerformed -= HandleLightAttack;
 		_input.OnHeavyAttackPerformed -= HandleHeavyAttack;
+		_health.OnDeath -= OnDeath;
 	}
 
 	void Update()
 	{
+		if (_isDead) return;
+
 		if (_input.RunHeld) _state.StartRunning();
 		else if (_state.IsRunning) _state.EndRunning();
 
@@ -47,11 +56,14 @@ public class PlayerController : MonoBehaviour
 
 	void HandleQuickStep()
 	{
+		if (_isDead) return;
+
 		_quickStep.TryStart(_input.Movement, _cameraDirection);
 	}
 
 	void HandleLockTarget()
 	{
+		if (_isDead) return;
 		//TODO: set target only until max distance, check if player approaches to enemy while lock target or not
 
 		_lockTarget.TryLockTarget();
@@ -59,11 +71,20 @@ public class PlayerController : MonoBehaviour
 
 	void HandleLightAttack()
 	{
+		if (_isDead) return;
+
 		_attack.TryLightAttack();
 	}
 
 	void HandleHeavyAttack()
 	{
+		if (_isDead) return;
+
 		_attack.TryHeavyAttack();
+	}
+
+	void OnDeath()
+	{
+		_isDead = true;
 	}
 }

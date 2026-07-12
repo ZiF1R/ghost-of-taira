@@ -2,62 +2,62 @@ using UnityEngine;
 
 public class EnemyIdleState : IState
 {
-    private EnemyController controller;
-    private float enterTime;
-    private int currentPatrolIndex;
-    private bool isWaiting;
-    private float waitTimer;
+    private EnemyController _controller;
+    private float _enterTime;
+    private int _currentPatrolIndex;
+    private bool _isWaiting;
+    private float _waitTimer;
 
-    public EnemyIdleState(EnemyController controller)
+    public EnemyIdleState(EnemyController _controller)
     {
-        this.controller = controller;
+        this._controller = _controller;
     }
 
     public void Enter()
     {
-        enterTime = Time.time;
-        currentPatrolIndex = 0;
-        isWaiting = true;
-        waitTimer = 0f;
+        _enterTime = Time.time;
+        _currentPatrolIndex = 0;
+        _isWaiting = true;
+        _waitTimer = 0f;
 
-        controller.StopMovement();
+        _controller.StopMovement();
     }
 
     public void Update()
     {
-        if (controller.IsPlayerDetected)
+        if (_controller.IsPlayerDetected)
         {
-            controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Chase);
+            _controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Chase);
             return;
         }
 
-        if (controller.patrolPoints == null || controller.patrolPoints.Length == 0)
+        if (_controller.patrolPoints == null || _controller.patrolPoints.Length == 0)
             return;
 
-        Transform targetPoint = controller.patrolPoints[currentPatrolIndex];
+        Transform targetPoint = _controller.patrolPoints[_currentPatrolIndex];
         if (targetPoint == null) return;
 
-        if (isWaiting)
+        if (_isWaiting)
         {
-            controller.FaceTarget(targetPoint.position);
-            waitTimer += Time.deltaTime;
+            _controller.FaceTarget(targetPoint.position);
+            _waitTimer += Time.deltaTime;
 
-            if (waitTimer >= controller.data.idleDuration)
+            if (_waitTimer >= _controller.data.idleDuration)
             {
-                isWaiting = false;
+                _isWaiting = false;
             }
         }
         else
         {
-            controller.Move(targetPoint.position, controller.data.chaseSpeed * 0.5f);
+            _controller.Move(targetPoint.position, _controller.data.chaseSpeed * 0.5f);
 
-            float distance = Vector3.Distance(controller.transform.position, targetPoint.position);
+            float distance = Vector3.Distance(_controller.transform.position, targetPoint.position);
             if (distance < 0.5f)
             {
-                currentPatrolIndex = (currentPatrolIndex + 1) % controller.patrolPoints.Length;
-                isWaiting = true;
-                waitTimer = 0f;
-                controller.StopMovement();
+                _currentPatrolIndex = (_currentPatrolIndex + 1) % _controller.patrolPoints.Length;
+                _isWaiting = true;
+                _waitTimer = 0f;
+                _controller.StopMovement();
             }
         }
     }
@@ -68,7 +68,7 @@ public class EnemyIdleState : IState
 
     public void Exit()
     {
-        controller.StopMovement();
+        _controller.StopMovement();
     }
 
     public void OnWeaponHitStart()

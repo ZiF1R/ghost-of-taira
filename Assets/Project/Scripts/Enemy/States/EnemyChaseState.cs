@@ -2,18 +2,18 @@ using UnityEngine;
 
 public class EnemyChaseState : IState
 {
-    private EnemyController controller;
-    private float attackRange;
+    private EnemyController _controller;
+    private float _attackRange;
 
-    public EnemyChaseState(EnemyController controller)
+    public EnemyChaseState(EnemyController _controller)
     {
-        this.controller = controller;
-        attackRange = controller.data.attackRange;
+        this._controller = _controller;
+        _attackRange = _controller.data.attackRange;
     }
 
     private bool CanAttack()
     {
-        return Time.time - controller.lastAttackTime >= controller.data.attackCooldown;
+        return Time.time - _controller.lastAttackTime >= _controller.data.attackCooldown;
     }
 
     public void Enter()
@@ -22,28 +22,28 @@ public class EnemyChaseState : IState
 
     public void Update()
     {
-        if (!controller.IsPlayerDetected || controller.playerTransform == null)
+        if (!_controller.IsPlayerDetected || _controller.playerTransform == null)
         {
-            controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Return);
+            _controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Return);
             return;
         }
 
-        float distanceToPlayer = controller.DistanceToPlayer;
+        float distanceToPlayer = _controller.DistanceToPlayer;
 
-        if (distanceToPlayer <= attackRange && CanAttack())
+        if (distanceToPlayer <= _attackRange && CanAttack())
         {
-            controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Attack);
+            _controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Attack);
             return;
         }
 
-        if (distanceToPlayer >= controller.data.loseDistance)
+        if (distanceToPlayer >= _controller.data.loseDistance)
         {
-            controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Return);
+            _controller.StateMachine.ChangeState(EnemyStateMachine.EnemyStateType.Return);
             return;
         }
 
-        controller.Move(controller.playerTransform.position, controller.data.chaseSpeed, attackRange);
-        controller.FaceTarget(controller.playerTransform.position);
+        _controller.Move(_controller.playerTransform.position, _controller.data.chaseSpeed, _attackRange);
+        _controller.FaceTarget(_controller.playerTransform.position);
     }
 
     public void FixedUpdate()
@@ -52,7 +52,7 @@ public class EnemyChaseState : IState
 
     public void Exit()
     {
-        controller.StopMovement();
+        _controller.StopMovement();
     }
 
     public void OnWeaponHitStart()

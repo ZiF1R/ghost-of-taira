@@ -20,4 +20,5 @@ public class EnemyData : ScriptableObject
 
     [Header("Patrol")]
     public float idleDuration = 3f;
+    public float returnCompleteDistance = 0.5f;
 }

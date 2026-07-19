@@ -49,7 +49,12 @@ public class PlayerController : MonoBehaviour
 		else if (_state.IsRunning) _state.EndRunning();
 
 		if (!_state.IsQuickStepping)
+		{
+			if (_input.Movement.sqrMagnitude > 1f)
+        		_input.Movement.Normalize();
+
 			_movement.TryMove(_input.Movement, _cameraDirection, _config.Movement.MoveSpeed);
+		}
 		
 		_rotation.UpdateLookDirection(_body, _input.Movement, _cameraDirection, _lockTarget.CurrentTarget);
 	}
@@ -58,14 +63,14 @@ public class PlayerController : MonoBehaviour
 	{
 		if (_isDead) return;
 
-		_quickStep.TryStart(_input.Movement, _cameraDirection);
+		_quickStep.TryStart(_input.Movement, _cameraDirection, _body);
 	}
 
 	void HandleLockTarget()
 	{
 		if (_isDead) return;
-		//TODO: set target only until max distance, check if player approaches to enemy while lock target or not
 
+		//TODO: set target only until max distance, check if player approaches to enemy while lock target or not
 		_lockTarget.TryLockTarget();
 	}
 

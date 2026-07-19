@@ -15,4 +15,14 @@ public static class PhysicsUtils
 
 		return (right * input.x + forward * input.y).normalized;
 	}
+
+	static public Vector2 WorldToDirectionalBlend(Vector3 worldDirection, Vector3 characterForward)
+	{
+		float angle = Vector3.SignedAngle(characterForward, worldDirection, Vector3.up);
+
+		float x = Mathf.Sin(angle * Mathf.Deg2Rad);
+		float y = Mathf.Cos(angle * Mathf.Deg2Rad);
+
+		return new Vector2(x, y);
+	}
 }

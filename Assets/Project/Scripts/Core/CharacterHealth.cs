@@ -9,6 +9,7 @@ public class CharacterHealth : MonoBehaviour, IDamageable, IBarValue
 	public float CurrentValue { get; private set; }
 
 	public event Action<float, float> OnValueChanged;
+	public event Action<DamageInfo> OnDamageReceived;
 	public event Action OnDeath;
 
 	void Awake()
@@ -21,7 +22,7 @@ public class CharacterHealth : MonoBehaviour, IDamageable, IBarValue
 		if (CurrentValue <= 0f)
 			return;
 
-		Debug.Log($"Hit {info.Amount}");
+		OnDamageReceived?.Invoke(info);
 		CurrentValue = Mathf.Max(0f, CurrentValue - info.Amount);
 		OnValueChanged?.Invoke(CurrentValue, _maxHealth);
 

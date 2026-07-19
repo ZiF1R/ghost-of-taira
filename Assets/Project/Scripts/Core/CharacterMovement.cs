@@ -7,6 +7,11 @@ public class CharacterMovement : MonoBehaviour
 	[SerializeField] private CharacterController _controller;
 	[SerializeField] private CharacterAnimations _animator;
 	[SerializeField] private CharacterStamina _stamina;
+	[SerializeField] private Transform _facingDirection;
+
+	private Vector2 _currentSmoothLocalDir = Vector2.zero;
+	private Vector2 _smoothVelocity = Vector2.zero;
+	private float _currentHorizontalSpeed;
 
 	private float _verticalVelocity;
 
@@ -38,7 +43,7 @@ public class CharacterMovement : MonoBehaviour
 
 		TryUpdateMoving();
 
-		_animator.UpdateAnimation(_state.IsRunning);
+		CalculateAnimatorParameters(input, directionSource);
 
 		if (input == Vector2.zero || !_state.CanMove)
 		{
@@ -58,6 +63,8 @@ public class CharacterMovement : MonoBehaviour
 		Vector3 verticalVelocity = CalculateVerticalVelocity();
 		Vector3 velocity = horizontalVelocity + verticalVelocity;
 
+		_currentHorizontalSpeed = horizontalVelocity.magnitude;
+
 		_controller.Move(velocity * Time.deltaTime);
 	}
 
@@ -68,7 +75,27 @@ public class CharacterMovement : MonoBehaviour
 		Vector3 velocity = horizontalVelocity + verticalVelocity;
 
 		_controller.Move(velocity * Time.deltaTime);
-		_animator.UpdateAnimation(_state.IsRunning);
+		// _animator.UpdateAnimation(_state.IsRunning);
+
+		Vector3 forward = _facingDirection.forward;
+		Vector2 blendInput = PhysicsUtils.WorldToDirectionalBlend(direction, forward);
+		_currentSmoothLocalDir = Vector2.SmoothDamp(_currentSmoothLocalDir, blendInput, ref _smoothVelocity, 0.1f);
+	}
+
+	void CalculateAnimatorParameters(Vector2 input, Transform directionSource)
+	{
+		Vector3 worldDir = PhysicsUtils.CalculateDirectionVector(input, directionSource);
+		Vector3 forward = _facingDirection.forward;
+		// Vector3 forward = directionSource.forward;
+
+		Vector2 blendInput = (input != Vector2.zero)
+			? PhysicsUtils.WorldToDirectionalBlend(worldDir, forward)
+			: Vector2.zero;
+
+		_currentSmoothLocalDir = Vector2.SmoothDamp(_currentSmoothLocalDir, blendInput, ref _smoothVelocity, 0.1f);
+		// float animSpeed = _state.IsRunning ? 1f : 0f;
+
+		_animator.UpdateAnimation(_currentSmoothLocalDir.x, _currentSmoothLocalDir.y, _currentHorizontalSpeed);
 	}
 
 	Vector3 CalculateHorizontalVelocity(Vector2 movement, Transform directionSource, float speed)

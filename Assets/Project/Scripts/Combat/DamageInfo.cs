@@ -4,6 +4,7 @@ public struct DamageInfo
 {
 	public float Amount;
 	public bool IsHeavy;
+	public Vector3 HitPoint;
 	public GameObject Source;
 	public AttackData AttackData;
 

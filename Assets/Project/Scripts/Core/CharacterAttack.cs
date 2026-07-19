@@ -9,6 +9,9 @@ public class CharacterAttack : MonoBehaviour
 	[SerializeField] private WeaponHitbox _hitbox;
 	[SerializeField] private WeaponData _weapon;
 
+	[Header("Logger")]
+	public Logger logger;
+
 	private AttackData _activeAttack;
 	private float _heavyAttackElapsed;
 
@@ -113,13 +116,15 @@ public class CharacterAttack : MonoBehaviour
 		_heavyAttackElapsed = 0f;
 	}
 
-	//! fix: multiple damage per attack
 	void HandleWeaponHit(Collider hit, AttackData attack)
 	{
 		var damageable = hit.GetComponentInParent<IDamageable>();
 		if (damageable == null)
 			return;
 
-		damageable.TakeDamage(DamageInfo.FromAttack(attack, gameObject));
+		DamageInfo info = DamageInfo.FromAttack(attack, gameObject);
+		info.HitPoint = hit.ClosestPoint(hit.gameObject.transform.position);
+
+		damageable.TakeDamage(info);
 	}
 }
